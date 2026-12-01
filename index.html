@@ -41,14 +41,14 @@
   --bean: #b5c27b;
   --roast: #4a2d1e;
   --stamp: #d23a76;
-  --t-origin: #7c8f4c;
-  --t-proc: #4c7a26;
+  --t-origin: #2a7f7f;
+  --t-proc: #2e8b3e;
   --proc-bg: #eef3e2;
   --t-recipe: #e2b27a;
-  --recipe-bg: #3d2418;
+  --recipe-bg: #8a5a2b;
   --recipe-fg: #f7efe4;
   --t-equip: #20211d;
-  --t-cust: #d23a76;
+  --t-cust: #d4467a;
   --vip: #c99800;
   --vip-ink: #6e5200;
   --vip-bg: #fbf1cf;
@@ -303,36 +303,50 @@ button:focus-visible { outline: 3px solid var(--ink); }
 .spot.taken { background: var(--c); border: 2.5px solid var(--ink); }
 .sublabel { font-size: 12.5px; color: var(--ink-2); margin-bottom: 6px; }
 .deck {
-  width: 108px; min-height: 104px; border-radius: 6px; border: 1.5px solid var(--ink);
+  width: 100px; min-height: 150px; border-radius: 8px; border: 1.5px solid var(--ink);
   background: repeating-linear-gradient(135deg, #d9dbd0 0 6px, #cfd1c5 6px 12px);
   display: flex; flex-direction: column; justify-content: flex-end; padding: 8px; font-size: 12.5px;
 }
 .deck b { font-size: 20px; }
 
-/* cards */
+/* cards – portrait, minimal: colour + type first, picture second, name last (same as the printed cards) */
 .card {
-  position: relative; width: 108px; min-height: 104px;
-  background: var(--cell); border: 1.5px solid var(--ink); border-radius: 6px;
-  padding: 10px 8px 7px; display: flex; flex-direction: column; gap: 4px;
-  border-top: 6px solid var(--tc, var(--ink));
+  position: relative; width: 100px; min-height: 150px;
+  background: #fff; border: 3px solid var(--tc, var(--ink)); border-radius: 8px;
+  padding: 0 6px 7px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px;
+  color: var(--ink);
 }
-.card .ctype { font-size: 11.5px; color: var(--tc); font-weight: 700; }
-.card .cname { font-size: 13.5px; font-weight: 700; line-height: 1.2; }
-.card .cfoot { margin-top: auto; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.card .cband {
+  align-self: stretch; margin: 0 -6px 4px; background: var(--tc, var(--ink)); color: #fff;
+  font-size: 10.5px; font-weight: 800; line-height: 1.2; padding: 3px 3px 4px; border-radius: 4px 4px 0 0;
+}
+.card .cpic { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-height: 66px; }
+.card .ic { display: block; flex: none; }
+.card .dirrow { display: flex; gap: 2px; justify-content: center; }
+.card .dirlab { font-size: 10px; font-weight: 800; line-height: 1.1; margin-bottom: 3px; }
+.card .cname { font-size: 11.5px; font-weight: 700; line-height: 1.15; }
+.card .cfx { font-size: 10px; color: var(--ink-2); line-height: 1.15; }
+.card .ccoord { font-size: 20px; font-weight: 850; font-stretch: 112%; line-height: 1.1; }
+.card .cletter {
+  position: absolute; top: 26px; right: 5px; width: 18px; height: 18px; border-radius: 50%;
+  background: var(--tc); color: #fff; font-size: 10.5px; font-weight: 800; display: flex; align-items: center; justify-content: center;
+}
+.card .viprow { display: flex; align-items: center; gap: 3px; }
 .card.t-origin { --tc: var(--t-origin); }
-.card.t-processing { --tc: var(--t-proc); background: var(--proc-bg); }
-.card.t-recipe { --tc: var(--t-recipe); background: var(--recipe-bg); border-color: var(--recipe-bg); color: var(--recipe-fg); }
-.card.t-recipe .cname { color: var(--recipe-fg); }
-.card.t-recipe .mv { color: var(--recipe-fg); }
-.card.t-recipe .owner { color: #e9dccb; }
-.card .ctype { display: inline-flex; align-items: center; gap: 4px; }
-.ticon { width: 12px; height: 12px; flex: none; }
-.card.t-equipment { --tc: var(--t-equip); }
+.card.t-processing { --tc: var(--t-proc); }
+.card.t-recipe { --tc: var(--recipe-bg); }
+.card.t-equipment { --tc: var(--t-equip); color: var(--t-equip); }
+.card.t-equipment .cname, .card.t-equipment .cfx { color: var(--ink); }
 .card.t-customer { --tc: var(--t-cust); }
-.card.t-customer .cname { font-size: 24px; font-stretch: 112%; font-weight: 850; letter-spacing: -0.01em; }
-.card .owner { font-size: 11.5px; display: inline-flex; align-items: center; gap: 4px; color: var(--ink-2); }
+.card.t-customer .cpic { color: var(--t-cust); }
+.card.t-customer .ccoord { color: var(--ink); }
+.card.t-vip { --tc: var(--vip); }
+.card.t-vip .cpic { color: var(--vip); }
+.card.t-vip .ccoord { color: var(--ink); }
+.card .owner { font-size: 10.5px; display: inline-flex; align-items: center; gap: 3px; color: var(--ink-2); margin-top: 2px; }
 .card .owner i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
-.card.small { width: 96px; min-height: 0; padding: 7px 7px 6px; }
+.card.small { width: 86px; min-height: 128px; }
+.card.small .cpic { min-height: 56px; }
 .card[role="button"]:hover { outline: 2px solid var(--ink); outline-offset: 1px; }
 .card.slot-empty { border: 1.5px dashed var(--ink-3); background: transparent; color: var(--ink-3); font-size: 12px; justify-content: center; align-items: center; }
 .mv {
@@ -360,14 +374,10 @@ button:focus-visible { outline: 3px solid var(--ink); }
 .stamp.vip path { fill: var(--vip); }
 .stamp.vip text { fill: var(--vip-ink); }
 .stamp.vip.hl rect { fill: rgba(201, 152, 0, .3); stroke-width: 5; }
-.card.t-vip { --tc: var(--vip); background: var(--vip-bg); border-color: var(--vip-ink); }
-.card.t-vip .ctype { color: var(--vip-ink); }
-.card.t-vip .prep i { background: var(--vip-ink); }
-.card.t-vip .cname { font-size: 24px; font-stretch: 112%; font-weight: 850; letter-spacing: -0.01em; }
 .vip-pts { margin-left: auto; font-weight: 850; font-size: 13px; color: var(--vip-ink); }
 .cafe-row { display: flex; gap: 18px; flex-wrap: wrap; align-items: flex-start; }
 .vip-slot { flex: 0 0 auto; max-width: 150px; }
-.vip-slot .card { width: 124px; }
+.vip-slot .card { width: 108px; }
 .bean text { font-weight: 800; }
 .bean.unroasted text { fill: var(--ink); }
 .bean.roasted text { fill: #fff; }
@@ -489,6 +499,11 @@ dialog::backdrop { background: rgba(32, 33, 29, .55); }
 .abtn.pick .pick-b { display: inline-flex; align-items: center; gap: 6px; }
 .abtn.pick.on { background: #fff; border-width: 2px; border-color: var(--pc); box-shadow: inset 0 -4px 0 var(--pc); }
 .sublabel.step { margin-top: 12px; }
+
+.board .axis-end { font-size: 10.5px; font-weight: 800; }
+
+.place .cards { align-items: stretch; }
+.place .slot .card, .place .slot .deck { flex: 1; }
 
 </style>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='16' rx='11' ry='14' fill='%234a2d1e'/%3E%3Cpath d='M16 3c-4 6 4 20 0 26' stroke='%23e8e8e1' stroke-width='2.4' fill='none'/%3E%3C/svg%3E">
@@ -1484,6 +1499,70 @@ dialog::backdrop { background: rgba(32, 33, 29, .55); }
     recipe: '<svg class="ticon" viewBox="0 0 14 14" aria-hidden="true"><path d="M7.2 1.2c.6 2.3 3.6 3.7 3.6 7.1A3.8 3.8 0 0 1 3.2 8.6c0-1.7.9-2.8 1.8-3.6.1 1.3.8 2.1 1.5 2.3-.3-1.9.1-4.1.7-6.1z" fill="currentColor"/></svg>'
   };
 
+  // ------------------------------------------------------------------ icons (same as the printed prototype)
+  var DROP = 'M0,-46C10,-25 34,-2 34,16C34,36 18,46 0,46C-18,46 -34,36 -34,16C-34,-2 -10,-25 0,-46Z';
+  var AXIS_SVG = {
+    fruit: '<path d="M-18,12C-15,-15 0,-30 8,-40" stroke="#3d6b2a" stroke-width="6" fill="none" stroke-linecap="round"/>' +
+      '<path d="M20,16C20,-10 12,-30 8,-40" stroke="#3d6b2a" stroke-width="6" fill="none" stroke-linecap="round"/>' +
+      '<path d="M8,-40C25,-50 38,-42 42,-32C30,-28 16,-32 8,-40Z" fill="#3d6b2a"/>' +
+      '<circle cx="-20" cy="22" r="19" fill="#d23a5a"/><circle cx="20" cy="26" r="19" fill="#d23a5a"/>' +
+      '<circle cx="-26" cy="16" r="5" fill="#fff" opacity=".55"/><circle cx="14" cy="20" r="5" fill="#fff" opacity=".55"/>',
+    choc: '<rect x="-35" y="-43" width="70" height="86" rx="8" fill="#5c341f"/>' +
+      '<path d="M0,-38V38M-30,-14.3H30M-30,14.3H30" stroke="#8a5a3a" stroke-width="4"/>' +
+      '<path d="M35,-13V-43H5Z" fill="#e9e2d6"/>',
+    dense: '<path d="' + DROP + '" fill="#3b2417"/><circle cx="-12" cy="16" r="7" fill="#fff" opacity=".35"/>',
+    clear: '<path d="' + DROP + '" fill="#fff" stroke="#9a7a62" stroke-width="7"/>'
+  };
+  var AXIS_WORD = { fruit: 'k ovocné', choc: 'k čokoládové', dense: 'k husté', clear: 'k čiré' };
+  var AXIS_COL = { fruit: '#d23a5a', choc: '#5c341f', dense: '#3b2417', clear: '#9a7a62' };
+  var EQUIP_SVG = {
+    V: '<path d="M-40,-30H40L14,10H-14Z" fill="currentColor"/><rect x="-44" y="-35" width="88" height="5" fill="currentColor"/>' +
+      '<path d="M-25,-24L-10,4M-8,-24L0,4M9,-24L10,4" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>' +
+      '<path d="M34,-24C58,-24 56,2 24,-2" stroke="currentColor" stroke-width="6" fill="none"/>' +
+      '<rect x="-7" y="10" width="14" height="6" fill="currentColor"/><rect x="-30" y="16" width="60" height="5" rx="2" fill="currentColor"/>' +
+      '<path d="M0,25C5,32 4,38 0,38C-4,38 -5,32 0,25Z" fill="currentColor"/>',
+    A: '<rect x="-13" y="-36" width="26" height="30" fill="#fff" stroke="currentColor" stroke-width="4.5"/>' +
+      '<rect x="-21" y="-43" width="42" height="7" rx="2" fill="currentColor"/><rect x="-18" y="-14" width="36" height="44" fill="currentColor"/>' +
+      '<rect x="-23" y="-16.5" width="46" height="4.5" fill="currentColor"/><rect x="-22" y="30" width="44" height="8" rx="1.5" fill="currentColor"/>' +
+      '<path d="M-12,20H-2M-12,12H-2M-12,4H-2M-12,-4H-2" stroke="#fff" stroke-width="3"/>',
+    E: '<ellipse cx="0" cy="27" rx="42" ry="6" fill="currentColor"/>' +
+      '<path d="M-27,-8H27C26,16 16,24 0,24C-16,24 -26,16 -27,-8Z" fill="currentColor"/>' +
+      '<circle cx="32" cy="4" r="8.5" stroke="currentColor" stroke-width="6" fill="none"/><ellipse cx="0" cy="-7" rx="23" ry="3" fill="#fff"/>' +
+      '<path d="M-12,-17C-5,-24 -19,-30 -12,-38M0,-17C7,-24 -7,-30 0,-38M12,-17C19,-24 5,-30 12,-38" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round"/>',
+    F: '<rect x="-22" y="-20" width="38" height="52" fill="#fff" stroke="currentColor" stroke-width="4.5"/>' +
+      '<rect x="-22" y="3.4" width="38" height="28.6" fill="currentColor"/><path d="M-20,3.4H14" stroke="#fff" stroke-width="3"/>' +
+      '<rect x="-25" y="-26" width="44" height="6" fill="currentColor"/><rect x="-25" y="32" width="44" height="5" fill="currentColor"/>' +
+      '<path d="M-3,-26V-38" stroke="currentColor" stroke-width="4"/><circle cx="-3" cy="-40" r="5" fill="currentColor"/>' +
+      '<path d="M16,-12H31V22H16" stroke="currentColor" stroke-width="6" fill="none"/>'
+  };
+  function svgIcon(inner, size, extra) {
+    return '<svg class="ic" width="' + size + '" height="' + size + '" viewBox="-50 -50 100 100" aria-hidden="true"' + (extra || '') + '>' + inner + '</svg>';
+  }
+  function axisIcon(kind, size) { return svgIcon(AXIS_SVG[kind], size); }
+  function equipIcon(letter, size) { return svgIcon(EQUIP_SVG[letter], size); }
+
+  /** Rows of direction icons (two cherries = Ovocnost +2) – they read the same from every side of the table. */
+  function dirIcons(card, size) {
+    var rows = [];
+    if (card.dx) rows.push([card.dx > 0 ? 'fruit' : 'choc', Math.abs(card.dx)]);
+    if (card.dy) rows.push([card.dy > 0 ? 'dense' : 'clear', Math.abs(card.dy)]);
+    return rows.map(function (r) {
+      var icons = '';
+      for (var i = 0; i < r[1]; i++) icons += axisIcon(r[0], size);
+      return '<span class="dirrow">' + icons + '</span><span class="dirlab" style="color:' + AXIS_COL[r[0]] + '">' + AXIS_WORD[r[0]] + (r[1] > 1 ? ' ×' + r[1] : '') + '</span>';
+    }).join('');
+  }
+
+  // flavour gradient of the map: chocolate -> fruit along Ovocnost, clear -> dense along Tělo
+  var FL = [[0x5c, 0x34, 0x1f], [0xc0, 0x7a, 0x34], [0xd6, 0x3a, 0x5c]];
+  function flavour(x, y, strength) {
+    var t = (x - 1) / 6, a, b, u;
+    if (t < 0.5) { a = FL[0]; b = FL[1]; u = t / 0.5; } else { a = FL[1]; b = FL[2]; u = (t - 0.5) / 0.5; }
+    var al = (0.10 + 0.50 * (y - 1) / 6) * (strength || 1);
+    var rgb = [0, 1, 2].map(function (k) { return Math.round(255 + ((a[k] + (b[k] - a[k]) * u) - 255) * al); });
+    return 'rgb(' + rgb.join(',') + ')';
+  }
+
   function arrow(dir) {
     var paths = {
       r: 'M2 7h9M8 3.5 11.5 7 8 10.5', l: 'M12 7H3M6 3.5 2.5 7 6 10.5',
@@ -1505,24 +1584,35 @@ dialog::backdrop { background: rgba(32, 33, 29, .55); }
 
   function cardHTML(id, opts) {
     opts = opts || {};
-    if (!id) return '<div class="card slot-empty">prázdné</div>';
+    if (!id) return '<div class="card slot-empty' + (opts.small ? ' small' : '') + '">prázdné</div>';
     var c = C[id];
     var title = c.desc ? c.name + ' – ' + c.desc : c.name;
-    var body;
+    var big = opts.small ? 26 : 30;
+    var pic, name, foot = '';
     if (c.type === 'customer') {
-      body = '<span class="ctype">Zákazník</span><strong class="cname">' + c.x + ', ' + c.y + '</strong>' +
-        '<span class="cfoot">' + prep(c.prep, true) + '</span>';
+      pic = equipIcon(c.prep, opts.small ? 30 : 36) + '<strong class="ccoord">' + c.x + ', ' + c.y + '</strong>';
+      name = esc(S.PREP[c.prep]);
+      foot = 'přesně 4 · vedle 2';
       title = 'Zákazník chce kávu s Ovocností ' + c.x + ' a Tělem ' + c.y + ', připravenou na ' + S.PREP[c.prep] + '.';
     } else if (c.type === 'vip') {
-      body = '<span class="ctype"><svg class="ticon" viewBox="0 0 14 14" aria-hidden="true"><path d="' + STAR + '" fill="currentColor"/></svg>VIP ' + esc(c.name) + '</span>' +
-        '<strong class="cname">' + c.x + ', ' + c.y + '</strong>' +
-        '<span class="cfoot">' + prep(c.prep, true) + '<span class="vip-pts">' + S.VIP_POINTS + ' b</span></span>';
+      pic = '<span class="viprow">' + equipIcon(c.prep, opts.small ? 26 : 32) +
+        '<svg class="ic vipstar" width="30" height="30" viewBox="0 0 14 14" aria-hidden="true"><path d="' + STAR + '" fill="currentColor"/>' +
+        '<text x="7" y="9.3" text-anchor="middle" font-size="5" font-weight="800" fill="#fff">' + S.VIP_POINTS + '</text></svg></span>' +
+        '<strong class="ccoord">' + c.x + ', ' + c.y + '</strong>';
+      name = esc(c.name);
+      foot = 'jen přesně + ' + esc(S.PREP[c.prep]);
       title = 'VIP zákazník ' + c.name + ': chce přesně Ovocnost ' + c.x + ' a Tělo ' + c.y + '. Prodat mu můžeš jen s vybavením ' + S.PREP[c.prep] + '. Dává ' + S.VIP_POINTS + ' bodů.';
     } else if (c.type === 'equipment') {
-      body = '<span class="ctype">Vybavení</span><strong class="cname">' + esc(c.name) + '</strong><span class="cfoot">' + prep(c.prep, false) + '</span>';
+      pic = equipIcon(c.prep, opts.small ? 46 : 58) + '<span class="cletter">' + c.prep + '</span>';
+      name = esc(c.name);
+      foot = '+1 bod';
     } else {
-      body = '<span class="ctype">' + (TYPE_ICON[c.type] || '') + TYPE_LABEL[c.type] + '</span><strong class="cname">' + esc(c.name) + '</strong><span class="cfoot">' + moves(c) + '</span>';
+      pic = dirIcons(c, big);
+      name = esc(c.name);
+      foot = S.effectText(c);
     }
+    var body = '<span class="cband">' + TYPE_LABEL[c.type] + '</span><span class="cpic">' + pic + '</span>' +
+      '<span class="cname">' + name + '</span>' + (foot ? '<span class="cfx">' + foot + '</span>' : '');
     if (opts.owner !== undefined && opts.owner !== null) {
       var o = game.players[opts.owner];
       body += '<span class="owner"><i style="background:' + o.color + '"></i>' + esc(o.name) + '</span>';
@@ -1549,7 +1639,7 @@ dialog::backdrop { background: rgba(32, 33, 29, .55); }
   function mapSVG(o) {
     var cell = o.cell;
     var me = cur();
-    var L = 30, T = 6, B = 38, R = 6;
+    var L = 40, T = 6, B = 38, R = 6;
     var W = L + 7 * cell + R, H = T + 7 * cell + B;
     function cx(x) { return L + (x - 0.5) * cell; }
     function cy(y) { return T + (7 - y + 0.5) * cell; }
@@ -1560,7 +1650,7 @@ dialog::backdrop { background: rgba(32, 33, 29, .55); }
     s.push('<defs><marker id="ah-map" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="' + me.color + '"/></marker></defs>');
     for (var y = 1; y <= 7; y++) {
       for (var x = 1; x <= 7; x++) {
-        s.push('<rect class="cellr" x="' + left(x) + '" y="' + top(y) + '" width="' + cell + '" height="' + cell + '"/>');
+        s.push('<rect class="cellr" x="' + left(x) + '" y="' + top(y) + '" width="' + cell + '" height="' + cell + '" style="fill:' + flavour(x, y) + '"/>');
       }
     }
     s.push('<rect class="frame" x="' + L + '" y="' + T + '" width="' + 7 * cell + '" height="' + 7 * cell + '"/>');
@@ -1568,8 +1658,18 @@ dialog::backdrop { background: rgba(32, 33, 29, .55); }
       s.push('<text class="axis" x="' + cx(i) + '" y="' + (T + 7 * cell + 15) + '" text-anchor="middle">' + i + '</text>');
       s.push('<text class="axis" x="' + (L - 11) + '" y="' + (cy(i) + 4) + '" text-anchor="middle">' + i + '</text>');
     }
-    s.push('<text class="axis-title" x="' + (L + 3.5 * cell) + '" y="' + (T + 7 * cell + 33) + '" text-anchor="middle">Ovocnost →</text>');
-    s.push('<text class="axis-title" x="10" y="' + (T + 3.5 * cell) + '" text-anchor="middle" transform="rotate(-90 10 ' + (T + 3.5 * cell) + ')">Tělo →</text>');
+    var yb = T + 7 * cell + 33, ic = 15;
+    s.push('<text class="axis-title" x="' + (L + 3.5 * cell) + '" y="' + yb + '" text-anchor="middle">Ovocnost</text>');
+    s.push('<svg x="' + L + '" y="' + (yb - 12) + '" width="' + ic + '" height="' + ic + '" viewBox="-50 -50 100 100">' + AXIS_SVG.choc + '</svg>');
+    s.push('<text class="axis-end" x="' + (L + ic + 3) + '" y="' + yb + '" style="fill:' + AXIS_COL.choc + '">čokoládová</text>');
+    s.push('<svg x="' + (L + 7 * cell - ic) + '" y="' + (yb - 12) + '" width="' + ic + '" height="' + ic + '" viewBox="-50 -50 100 100">' + AXIS_SVG.fruit + '</svg>');
+    s.push('<text class="axis-end" x="' + (L + 7 * cell - ic - 3) + '" y="' + yb + '" text-anchor="end" style="fill:' + AXIS_COL.fruit + '">ovocná</text>');
+    var xl = 13;
+    s.push('<text class="axis-title" x="' + xl + '" y="' + (T + 3.5 * cell) + '" text-anchor="middle" transform="rotate(-90 ' + xl + ' ' + (T + 3.5 * cell) + ')">Tělo</text>');
+    s.push('<svg x="' + (xl - 7.5) + '" y="' + (T + 7 * cell - ic) + '" width="' + ic + '" height="' + ic + '" viewBox="-50 -50 100 100">' + AXIS_SVG.clear + '</svg>');
+    s.push('<text class="axis-end" x="' + (xl + 4) + '" y="' + (T + 7 * cell - ic - 4) + '" transform="rotate(-90 ' + (xl + 4) + ' ' + (T + 7 * cell - ic - 4) + ')" style="fill:' + AXIS_COL.clear + '">čirá</text>');
+    s.push('<svg x="' + (xl - 7.5) + '" y="' + T + '" width="' + ic + '" height="' + ic + '" viewBox="-50 -50 100 100">' + AXIS_SVG.dense + '</svg>');
+    s.push('<text class="axis-end" x="' + (xl + 4) + '" y="' + (T + ic + 4) + '" text-anchor="end" transform="rotate(-90 ' + (xl + 4) + ' ' + (T + ic + 4) + ')" style="fill:' + AXIS_COL.dense + '">hustá</text>');
 
     // VIP customers: gold frame with a star (drawn first, so a regular stamp on the same cell sits inside it)
     game.vip.forEach(function (vid) {
