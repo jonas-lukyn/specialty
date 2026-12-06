@@ -554,7 +554,7 @@ dialog::backdrop { background: rgba(32, 33, 29, .55); }
       <p><b>Základní</b> (na naučení): bez pražíren, pořadí hráčů se nemění. <b>Pokročilý</b>: každý hráč má pražírnu se schopností a začínající hráč se každé kolo posouvá.</p>
 
       <h3>Farma</h3>
-      <p>Na Farmě leží vždy 4 karty. Vezmi jednu z nich, nebo lízni naslepo z balíčku. Místo toho můžeš celou řadu spláchnout: všechny 4 karty jdou do odhozu a vyloží se nové (kartu si přitom nebereš).</p>
+      <p>Na Farmě leží vždy 4 karty. Vezmi jednu z nich, nebo lízni naslepo z balíčku. Místo toho můžeš celou řadu vyměnit: všechny 4 karty jdou do odhozu a vyloží se nové (kartu si přitom nebereš).</p>
       <ul>
         <li><b>Zpracování</b> se použije hned: posune jednu tvou neupraženou šarži.</li>
         <li><b>Recept pražení</b> je trvalý. Buď si ho necháš (používáš ho jen ty), nebo ho dáš na Pražírnu – pak ho může použít kdokoli a pokaždé, když ho použije soupeř, dostaneš 1 bod (soupeři se nic neodečítá). Na Pražírně leží nejvýš 2 recepty, třetí vytlačí nejstarší.</li>
@@ -1225,14 +1225,14 @@ dialog::backdrop { background: rgba(32, 33, 29, .55); }
   function farmFlush(s) {
     assertPlace(s, 'farm');
     var old = s.market.filter(Boolean);
-    if (!old.length) fail('Na Farmě není co spláchnout.');
+    if (!old.length) fail('Na Farmě není co vyměnit.');
     // deal the new row first, so the flushed cards cannot come straight back
     s.market = [];
     for (var i = 0; i < MARKET_SIZE; i++) s.market.push(draw(s, 'main'));
     old.forEach(function (id) { s.discard.main.push(id); });
     placeBarista(s, 'farm');
     var p = current(s);
-    log(s, p.name + ' splachuje celou řadu na Farmě (' + old.length + ' karty do odhozu) a vykládá novou.', p.id);
+    log(s, p.name + ' vyměňuje celou řadu na Farmě (' + old.length + ' karty do odhozu) a vykládá novou.', p.id);
     finishAction(s);
   }
 
@@ -2102,9 +2102,9 @@ dialog::backdrop { background: rgba(32, 33, 29, .55); }
     var canDeck = st.ok && (game.decks.main.length || game.discard.main.length);
     var deck = '<div class="slot"><div class="deck" title="Balíček Farmy"><b>' + game.decks.main.length + '</b>v balíčku<br><span class="muted">odhoz: ' + game.discard.main.length + '</span></div>' +
       '<button class="btn btn-take" data-act="take" data-idx="deck"' + (canDeck ? '' : ' disabled') + '>Líznout naslepo</button></div>';
-    var flush = '<button class="btn btn-ghost btn-small" data-act="flush"' + (st.ok ? '' : ' disabled') + ' title="Všechny karty z řady jdou do odhozu a vyloží se ' + S.MARKET_SIZE + ' nové. Kartu si nebereš, stojí to 1 akci.">Spláchnout řadu</button>';
+    var flush = '<button class="btn btn-ghost btn-small" data-act="flush"' + (st.ok ? '' : ' disabled') + ' title="Všechny karty z řady jdou do odhozu a vyloží se ' + S.MARKET_SIZE + ' nové. Kartu si nebereš, stojí to 1 akci.">Vyměnit řadu</button>';
     return '<section class="place' + (box ? ' active' : '') + '" aria-label="Farma"><div class="place-head"><h3>Farma</h3>' +
-      '<span class="what">Vezmi kartu z řady, lízni naslepo, nebo spláchni celou řadu.</span>' + placeWorkers('farm') + flush + '</div>' +
+      '<span class="what">Vezmi kartu z řady, lízni naslepo, nebo vyměň celou řadu.</span>' + placeWorkers('farm') + flush + '</div>' +
       box + '<div class="cards">' + market + deck + '</div>' + whyLine(st) +
       (canPass() ? '<div class="place-foot"><button class="btn btn-ghost btn-small" data-act="pass" title="Zbývající akce propadnou, na tah jde další hráč.">' +
         (game.actionsLeft === 2 ? 'Vynechat tah' : 'Ukončit tah') + '</button></div>' : '') + '</section>';
