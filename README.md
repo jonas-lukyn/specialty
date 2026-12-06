@@ -7,12 +7,13 @@ Digitální prototyp deskové hry o pražírně výběrové kávy. Hraje se v pr
 ## Pravidla v kostce
 
 - Všichni hrají na **společné chuťové mapě 7×7**: vodorovně Ovocnost, svisle Tělo. Každý na ní má dvě šarže kávy (žetony ve své barvě s čísly 1 a 2).
-- **Pražírny (volitelné):** na začátku si každý hráč postupně lízne 2 pražírny, jednu si nechá a druhou vrátí do balíčku. Každá pražírna mění jedno pravidlo – viz tabulka níže.
+- **Dva módy:** základní (na naučení, bez pražíren, pořadí hráčů se nemění) a pokročilý (pražírny, začínající hráč se každé kolo posouvá).
+- **Pražírny (pokročilý mód):** na začátku si každý hráč postupně lízne 2 pražírny, jednu si nechá a druhou vrátí do balíčku. Každá pražírna mění jedno pravidlo – viz tabulka níže.
 - Tah = **2 akce**. Každá akce znamená poslat baristu na jedno ze tří míst:
-  - **Farma** – na stole leží vždy 4 karty. Vezmi jednu, lízni naslepo, nebo za 1 akci spláchni celou řadu. Zpracování hned posune neupraženou šarži. Recept pražení si necháš, nebo ho dáš na Pražírnu (max. 2 veřejné) – když ho použije soupeř, dostaneš 1 bod. Vybavení (max. 1 od každého druhu) dává +1 bod při prodeji.
+  - **Farma** – na stole leží vždy 4 karty. Vezmi jednu, lízni naslepo, nebo za 1 akci spláchni celou řadu. Zpracování hned posune neupraženou šarži. Recept pražení si necháš, nebo ho dáš na Pražírnu (max. 2 veřejné) – když ho použije soupeř, dostaneš 1 bod. Vybavení (max. 1 od každého druhu) dává +2 body při prodeji; od každého druhu je ve hře o kus méně, než je hráčů.
   - **Pražírna** – každý má jedno vlastní místo, praží tedy jednou za kolo. Základní pražení šarži nehýbe, recept ji posune. Upražená káva musí do dalšího tahu odpočinout.
-  - **Kavárna** – 4 body přesně na zákazníka, 2 body o pole vedle, 1 bod prodej mimo zákazníky (zákazník zůstává). +1 bod za vybavení, které sedí s přípravou zákazníka. **VIP zákazník** dává 7 bodů, bere jen přesnou trefu a jen s jeho vybavením. Na stole je vždy jeden.
-- Kdo první dosáhne cílového počtu bodů (**2 hráči 16, 3 hráči 20, 4 hráči 16, 5 hráčů 14**), spustí konec: kolo se dohraje a vyhrává nejvíc bodů, při shodě remíza. Ve dvou hráčích začíná pořád stejný hráč, ve 3–5 se začínající hráč každé kolo posouvá.
+  - **Kavárna** – 4 body přesně na zákazníka, 2 body o pole vedle, 1 bod prodej mimo zákazníky (zákazník zůstává). +2 body za vybavení, které sedí s přípravou zákazníka. **VIP zákazník** dává 7 bodů, bere jen přesnou trefu a jen s jeho vybavením. Na stole je vždy jeden.
+- Kdo první dosáhne cílového počtu bodů (**2 hráči 16, 3 hráči 20, 4 hráči 16, 5 hráčů 14**), spustí konec: kolo se dohraje a vyhrává nejvíc bodů, při shodě remíza. V pokročilém módu se ve 3–5 hráčích začínající hráč každé kolo posouvá, ve dvou začíná pořád stejný.
 
 ## Pražírny
 
