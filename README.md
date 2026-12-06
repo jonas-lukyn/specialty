@@ -10,18 +10,18 @@ Digitální prototyp deskové hry o pražírně výběrové kávy. Hraje se v pr
 - **Dva módy:** základní (na naučení, bez pražíren, pořadí hráčů se nemění) a pokročilý (pražírny, začínající hráč se každé kolo posouvá).
 - **Pražírny (pokročilý mód):** na začátku si každý hráč postupně lízne 2 pražírny, jednu si nechá a druhou vrátí do balíčku. Každá pražírna mění jedno pravidlo – viz tabulka níže.
 - Tah = **2 akce**. Každá akce znamená poslat baristu na jedno ze tří míst:
-  - **Farma** – na stole leží vždy 4 karty. Vezmi jednu, lízni naslepo, nebo za 1 akci vyměň celou řadu. Zpracování hned posune neupraženou šarži. Recept pražení si necháš, nebo ho dáš na Pražírnu (max. 2 veřejné) – když ho použije soupeř, dostaneš 1 bod. Vybavení (max. 1 od každého druhu) dává +2 body při prodeji.
-  - **Balíček Farmy roste s počtem hráčů** (karty mají v rohu 2+ až 5+, hraje se s čísly do počtu hráčů): 2 hráči 16 zpracování / 6 receptů / 4 vybavení, 3 hráči 32/6/8, 4 hráči 48/9/12, 5 hráčů 64/12/16. Poměr vybavení k ostatním kartám je tak stejný; od každého vybavení je ve hře o kus méně, než je hráčů.
-  - **Pražírna** – každý má jedno vlastní místo, praží tedy jednou za kolo. Základní pražení šarži nehýbe, recept ji posune. Upražená káva musí do dalšího tahu odpočinout.
-  - **Kavárna** – 4 body přesně na zákazníka, 2 body o pole vedle, 1 bod prodej mimo zákazníky (zákazník zůstává). +2 body za vybavení, které sedí s přípravou zákazníka. **VIP zákazník** dává 8 bodů, bere jen přesnou trefu a jen s jeho vybavením. Na stole je vždy jeden.
-- Kdo první dosáhne cílového počtu bodů (**2 hráči 16, 3 hráči 20, 4 hráči 16, 5 hráčů 14**), spustí konec: kolo se dohraje a vyhrává nejvíc bodů. Při shodě rozhoduje víc obsloužených zákazníků (i VIP, prodeje mimo zákazníky se nepočítají), pak se vítězství dělí. V pokročilém módu se ve 3–5 hráčích začínající hráč každé kolo posouvá, ve dvou začíná pořád stejný.
+  - **Farma** – na stole leží vždy 4 karty. Vezmi jednu, lízni naslepo, nebo za 1 akci vyměň celou řadu. Zpracování hned posune neupraženou šarži. Pražicí profil si necháš, nebo ho dáš na Pražírnu (max. 2 veřejné) – když ho použije soupeř, dostaneš 1 bod. Vybavení (max. 1 od každého druhu) dává +2 body při prodeji.
+  - **Balíček Farmy roste s počtem hráčů** (karty mají v rohu 2+ až 5+, hraje se s čísly do počtu hráčů): 2 hráči 16 zpracování / 6 profilů / 4 vybavení, 3 hráči 32/6/8, 4 hráči 48/9/12, 5 hráčů 64/12/16. Poměr vybavení k ostatním kartám je tak stejný; od každého vybavení je ve hře o kus méně, než je hráčů.
+  - **Pražírna** – každý má jedno vlastní místo, praží tedy jednou za kolo. Základní pražení šarži nehýbe, profil ji posune. Upražená káva musí do dalšího tahu odpočinout.
+  - **Kavárna** – 4 body přesně na zákazníka, 2 body o pole vedle, 1 bod prodej bez zákazníka (zákazníci zůstávají). +2 body za vybavení, které sedí s přípravou zákazníka. **VIP zákazník** dává 8 bodů, bere jen přesnou trefu a jen s jeho vybavením. Na stole je vždy jeden.
+- Jakmile někdo dosáhne cílového počtu bodů (**2 hráči 16, 3 hráči 20, 4 hráči 16, 5 hráčů 14**), kolo se dohraje a vyhrává nejvíc bodů. Při shodě rozhoduje víc obsloužených zákazníků (i VIP, prodeje bez zákazníka se nepočítají), pak se vítězství dělí. V pokročilém módu se ve 3–5 hráčích začínající hráč každé kolo posouvá, ve dvou začíná pořád stejný.
 
 ## Pražírny
 
 | Pražírna | Schopnost |
 |---|---|
-| Řemeslná pražírna | Základní pražení smí posunout Tělo o 1 nahoru, nebo dolů. Veřejné recepty ostatních nepoužívá. |
-| Fermentační laboratoř | Kartu zpracování smí použít obráceně. Smí ji použít i na obě své neupražené šarže najednou, obě stejným směrem – to ale stojí 2 akce (celý tah). |
+| Řemeslná pražírna | Základní pražení smí posunout Tělo o 1 nahoru, nebo dolů. Veřejné profily ostatních nepoužívá. |
+| Fermentační laboratoř | Kartu zpracování smí použít obráceně (obrátí se celý posun). |
 | Přímý obchod | Po prodeji si lízne 3 původy a 1 si nechá jako novou šarži. |
 | Velkopražírna | Jednou akcí upraží obě šarže, obě stejným způsobem. |
 | Pop-up stánek | Kávu smí prodat hned po upražení, takový prodej ale dá o 1 bod méně. |
