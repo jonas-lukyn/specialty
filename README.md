@@ -14,7 +14,7 @@ Digitální prototyp deskové hry o pražírně výběrové kávy. Hraje se v pr
   - **Balíček Farmy roste s počtem hráčů** (karty mají v rohu 2+ až 5+, hraje se s čísly do počtu hráčů): 2 hráči 16 zpracování / 6 receptů / 4 vybavení, 3 hráči 32/6/8, 4 hráči 48/9/12, 5 hráčů 64/12/16. Poměr vybavení k ostatním kartám je tak stejný; od každého vybavení je ve hře o kus méně, než je hráčů.
   - **Pražírna** – každý má jedno vlastní místo, praží tedy jednou za kolo. Základní pražení šarži nehýbe, recept ji posune. Upražená káva musí do dalšího tahu odpočinout.
   - **Kavárna** – 4 body přesně na zákazníka, 2 body o pole vedle, 1 bod prodej mimo zákazníky (zákazník zůstává). +2 body za vybavení, které sedí s přípravou zákazníka. **VIP zákazník** dává 8 bodů, bere jen přesnou trefu a jen s jeho vybavením. Na stole je vždy jeden.
-- Kdo první dosáhne cílového počtu bodů (**2 hráči 16, 3 hráči 20, 4 hráči 16, 5 hráčů 14**), spustí konec: kolo se dohraje a vyhrává nejvíc bodů, při shodě remíza. V pokročilém módu se ve 3–5 hráčích začínající hráč každé kolo posouvá, ve dvou začíná pořád stejný.
+- Kdo první dosáhne cílového počtu bodů (**2 hráči 16, 3 hráči 20, 4 hráči 16, 5 hráčů 14**), spustí konec: kolo se dohraje a vyhrává nejvíc bodů. Při shodě rozhoduje víc obsloužených zákazníků (i VIP, prodeje mimo zákazníky se nepočítají), pak se vítězství dělí. V pokročilém módu se ve 3–5 hráčích začínající hráč každé kolo posouvá, ve dvou začíná pořád stejný.
 
 ## Pražírny
 
