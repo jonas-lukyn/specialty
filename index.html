@@ -558,7 +558,8 @@ dialog::backdrop { background: rgba(32, 33, 29, .55); }
       <ul>
         <li><b>Zpracování</b> se použije hned: posune jednu tvou neupraženou šarži.</li>
         <li><b>Recept pražení</b> je trvalý. Buď si ho necháš (používáš ho jen ty), nebo ho dáš na Pražírnu – pak ho může použít kdokoli a pokaždé, když ho použije soupeř, dostaneš 1 bod (soupeři se nic neodečítá). Na Pražírně leží nejvýš 2 recepty, třetí vytlačí nejstarší.</li>
-        <li><b>Vybavení</b> je trvalé a při prodeji dává <b>+2 body</b>, když sedí s přípravou, kterou chce zákazník. Každé vybavení můžeš mít jen jednou: stejné si z řady vzít nemůžeš, a když ho lízneš naslepo, odhodíš ho. Od každého vybavení je ve hře o jeden kus méně, než je hráčů (ve 2 hráčích 1, v 5 hráčích 4).</li>
+        <li><b>Vybavení</b> je trvalé a při prodeji dává <b>+2 body</b>, když sedí s přípravou, kterou chce zákazník. Každé vybavení můžeš mít jen jednou: stejné si z řady vzít nemůžeš, a když ho lízneš naslepo, odhodíš ho.</li>
+        <li><b>Balíček Farmy roste s počtem hráčů</b>, aby poměr karet zůstal stejný. Karty mají v rohu číslo 2+ až 5+ a hraje se s těmi, jejichž číslo není vyšší než počet hráčů. Na každého hráče navíc přibude jedna sada zpracování a jeden kus od každého vybavení (od každého vybavení je tedy ve hře o kus méně, než je hráčů). Všech 6 receptů je ve hře vždy, ve 4 a 5 hráčích přibudou jejich druhé kusy.</li>
       </ul>
 
       <h3>Pražírna</h3>
@@ -571,7 +572,7 @@ dialog::backdrop { background: rgba(32, 33, 29, .55); }
         <li><b>2 body</b> – o jedno pole vedle (vlevo, vpravo, nahoru, dolů – ne šikmo).</li>
         <li><b>1 bod</b> – prodej mimo zákazníky, bez ohledu na chuť. Zákazník zůstává na stole.</li>
         <li><b>+2 body</b> za vybavení, které sedí s přípravou zákazníka (jen u 4 a 2 bodů).</li>
-        <li><b>VIP zákazník</b> (zlatý rámeček s hvězdou) dává <b>7 bodů</b>. Bere jen přesnou trefu a musíš mít vybavení s jeho přípravou. Na stole je vždy jeden, po obsloužení přijde další.</li>
+        <li><b>VIP zákazník</b> (zlatý rámeček s hvězdou) dává <b>8 bodů</b>. Bere jen přesnou trefu a musíš mít vybavení s jeho přípravou. Na stole je vždy jeden, po obsloužení přijde další.</li>
       </ul>
       <p>Prodaná šarže zmizí a na její místo přijde nová z karty původu, zase uprostřed mřížky.</p>
 
@@ -617,7 +618,6 @@ dialog::backdrop { background: rgba(32, 33, 29, .55); }
   function goalFor(n) { return GOALS[n] || GOAL; }
   var SIZE = 7;
   var MARKET_SIZE = 4;
-  var PROCESSING_MULTIPLIER = 2; // each processing card exists 2x its listed copies
 
   var PREP = { V: 'V60', A: 'AeroPress', E: 'Espresso', F: 'French press' };
 
@@ -667,7 +667,7 @@ dialog::backdrop { background: rgba(32, 33, 29, .55); }
   };
 
   // VIP customers (influencers): exact hit only + matching equipment required.
-  var VIP_POINTS = 7;
+  var VIP_POINTS = 8;
   var VIPS = [
     ['Food blogerka', 4, 1, 'V'],
     ['Kávový youtuber', 3, 1, 'A'],
@@ -690,25 +690,32 @@ dialog::backdrop { background: rgba(32, 33, 29, .55); }
     { id: 'popup', name: 'Pop-up stánek', short: 'Kávu smíš prodat hned po upražení, ale za 1 bod méně.',
       desc: 'Pražíš a hned prodáváš na ulici. Kávu upraženou v tomto tahu smíš prodat hned, nemusí odpočívat. Takový prodej ti ale dá o 1 bod méně.' },
     { id: 'cupping', name: 'Cupping laboratoř', short: 'Přesná trefa 5 bodů, těsně vedle jen 1 bod.',
-      desc: 'Ochutnáváš každou várku a jdeš po dokonalosti. Přesná trefa u běžného zákazníka ti dá 5 bodů, těsně vedle jen 1 bod (vybavení dál +1).' },
-    { id: 'barista', name: 'Soutěžní barista', short: 'VIP obsloužíš i bez vybavení (5 b). S vybavením 8 b.',
-      desc: 'Máš mistra baristu. VIP zákazníka obsloužíš i bez jeho vybavení, dostaneš ale jen 5 bodů. S jeho vybavením dostaneš 8 bodů místo 7.' },
+      desc: 'Ochutnáváš každou várku a jdeš po dokonalosti. Přesná trefa u běžného zákazníka ti dá 5 bodů, těsně vedle jen 1 bod (vybavení dál +2).' },
+    { id: 'barista', name: 'Soutěžní barista', short: 'VIP obsloužíš i bez vybavení (5 b). S vybavením 9 b.',
+      desc: 'Máš mistra baristu. VIP zákazníka obsloužíš i bez jeho vybavení, dostaneš ale jen 5 bodů. S jeho vybavením dostaneš 9 bodů místo 8.' },
     { id: 'rival', name: 'Konkurenční řetězec', short: '5 žetonů: 1× za kolo zdarma posuň soupeři šarži o 1 pole.',
       desc: 'Přetahuješ farmáře. Máš 5 žetonů. Jednou za kolo smíš ve svém tahu, bez akce, odevzdat žeton a posunout neupraženou šarži soupeře o 1 pole (nahoru, dolů, doleva nebo doprava).' }
   ];
 
   // Variant switches used by the balance tests. Defaults = the rules of the game (chosen after bot tests, Nov 2026).
   var TUNE = { rival: 'limited', rivalTokens: 5, ferment: 'twin2', big: 'bothsame', directDraw: 3, popup: 'minus1', craft: 'nopublic', baristaEq: 1, baristaNoEq: 5,
-    eqBonus: 2, vip: 7, equipScale: 'nminus1', endRule: 'round', startBonus: 0 };
-  var EQUIP_COPIES = 4;   // printed copies per preparation; with n players n − 1 of each are used (playtest Dec 2026)
+    eqBonus: 2, vip: 8, deckScale: 'packs', endRule: 'round', startBonus: 0 };
+  // The Farm deck scales with the player count (playtest Dec 2026). It is printed as 4 packs, each card marked with the
+  // smallest player count that uses it (2+, 3+, 4+, 5+); with n players the cards up to n+ are used (n − 1 packs).
+  // One pack = one full set of processing cards (16) + one of each equipment (4) + 3 roast recipes.
+  // All six recipes are always in the game (they are marked 2+); their second copies come with the 4+ and 5+ packs.
+  // With 3 players the deck is the original one (32 processing, 6 recipes, 8 equipment), so the mix stays the same.
+  var FARM_PACKS = 4;
+  var EQUIP_COPIES = FARM_PACKS;
+  var RECIPE_PACKS = [[0, 3, 4], [1, 2, 5], [0, 3, 4], [1, 2, 5]];   // indices into RECIPES, mixed light / dark in every pack
 
-  /** Is this card used with n players? (equipment copies scale with the player count) */
+  /** Is this card used with n players? (Farm deck cards come in packs that scale with the player count) */
   function cardInGame(id, n) {
     var c = CARDS[id];
-    if (c.type !== 'equipment') return true;
-    if (TUNE.equipScale === 'nminus1') return c.copy < Math.max(1, n - 1);
-    if (TUNE.equipScale === 'n') return c.copy < n;
-    return c.copy < 2;
+    if (c.pack === undefined) return true;
+    if (TUNE.deckScale === 'packs') return c.pack < Math.max(1, n - 1);
+    if (TUNE.deckScale === 'equip') return c.type === 'equipment' ? c.pack < Math.max(1, n - 1) : c.pack < 2;   // test variant
+    return c.pack < 2;   // 'fixed': the old 3-player deck for everyone (test variant)
   }
   /** Smallest player count that uses this card (printed as "3+" etc.). */
   function minPlayers(id) {
@@ -728,23 +735,30 @@ dialog::backdrop { background: rgba(32, 33, 29, .55); }
       DECK_IDS.origin.push(id);
     });
     var n = 0;
-    PROCESSING.forEach(function (p) {
-      for (var k = 0; k < p[3] * PROCESSING_MULTIPLIER; k++) {
-        var id = 'p' + (++n);
-        CARDS[id] = { id: id, type: 'processing', name: p[0], dx: p[1], dy: p[2], desc: p[4] };
+    for (var pk = 0; pk < FARM_PACKS; pk++) {
+      PROCESSING.forEach(function (p) {
+        for (var k = 0; k < p[3]; k++) {
+          var id = 'p' + (++n);
+          CARDS[id] = { id: id, type: 'processing', name: p[0], dx: p[1], dy: p[2], desc: p[4], pack: pk };
+          DECK_IDS.main.push(id);
+        }
+      });
+    }
+    // recipes: r1–r6 are the six recipes (packs 2+ and 3+), r7–r12 the second copies (packs 4+ and 5+)
+    var rn = RECIPES.length;
+    RECIPE_PACKS.forEach(function (list, pk) {
+      list.forEach(function (ri) {
+        var id = pk < 2 ? 'r' + (ri + 1) : 'r' + (++rn);
+        var r = RECIPES[ri];
+        CARDS[id] = { id: id, type: 'recipe', name: r[0], dx: r[1], dy: r[2], desc: r[3], pack: pk < 2 ? 0 : pk };
         DECK_IDS.main.push(id);
-      }
-    });
-    RECIPES.forEach(function (r, i) {
-      var id = 'r' + (i + 1);
-      CARDS[id] = { id: id, type: 'recipe', name: r[0], dx: r[1], dy: r[2], desc: r[3] };
-      DECK_IDS.main.push(id);
+      });
     });
     n = 0;
     EQUIPMENT.forEach(function (e) {
-      for (var k = 0; k < EQUIP_COPIES; k++) {
+      for (var k = 0; k < FARM_PACKS; k++) {
         var id = 'e' + (++n);
-        CARDS[id] = { id: id, type: 'equipment', name: PREP[e[0]], prep: e[0], desc: e[2], copy: k };
+        CARDS[id] = { id: id, type: 'equipment', name: PREP[e[0]], prep: e[0], desc: e[2], copy: k, pack: k };
         DECK_IDS.main.push(id);
       }
     });
@@ -847,7 +861,7 @@ dialog::backdrop { background: rgba(32, 33, 29, .55); }
     if (!players || players.length < 2 || players.length > 5) fail('Hra je pro 2–5 hráčů.');
     var seed = (opts.seed === undefined ? Math.floor(Math.random() * 4294967296) : opts.seed) >>> 0;
     var s = {
-      version: 5,
+      version: 6,
       rotate: opts.rotate !== undefined ? !!opts.rotate : true,
       mode: opts.mode || null,
       goal: opts.goal || goalFor(opts.players.length),
@@ -1465,7 +1479,7 @@ dialog::backdrop { background: rgba(32, 33, 29, .55); }
   }
 
   return {
-    cardInGame: cardInGame, minPlayers: minPlayers, EQUIP_COPIES: EQUIP_COPIES,
+    cardInGame: cardInGame, minPlayers: minPlayers, EQUIP_COPIES: EQUIP_COPIES, FARM_PACKS: FARM_PACKS,
     GOAL: GOAL, GOALS: GOALS, goalFor: goalFor, SIZE: SIZE, PREP: PREP, CARDS: CARDS, DECK_IDS: DECK_IDS, VIP_POINTS: VIP_POINTS,
     ROASTERIES: ROASTERIES, ROASTERY: ROASTERY, DIRS: DIRS, TUNE: TUNE,
     createGame: createGame, pickRoastery: pickRoastery, roasteryOf: roasteryOf, hasRoastery: hasRoastery,
@@ -1519,7 +1533,7 @@ dialog::backdrop { background: rgba(32, 33, 29, .55); }
   function loadSave() {
     try {
       var s = JSON.parse(read(SAVE_KEY));
-      if (s && s.version === 5 && !s.gameOver) return s;
+      if (s && s.version === 6 && !s.gameOver) return s;
     } catch (e) { /* ignore */ }
     return null;
   }
