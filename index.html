@@ -542,7 +542,7 @@ dialog::backdrop { background: rgba(32, 33, 29, .55); }
         <button class="btn" data-close-rules>Zavřít</button>
       </div>
 
-      <p class="rules-lead">Každý vede malou pražírnu výběrové kávy. Kávu z různých zemí zpracováním a pražením ladíš tak, aby chutnala přesně podle přání zákazníků. Jakmile někdo získá potřebný počet bodů (<b>2 hráči 16, 3 hráči 20, 4 hráči 16, 5 hráčů 14</b>), kolo se dohraje a hra končí.</p>
+      <p class="rules-lead">Každý vede malou pražírnu výběrové kávy. Kávu z různých zemí zpracováním a pražením ladíš tak, aby chutnala přesně podle přání zákazníků. Jakmile někdo získá potřebný počet bodů (<b>2 hráči 20, 3 hráči 18, 4 hráči 16, 5 hráčů 14</b>), kolo se dohraje a hra končí.</p>
 
       <h3>Chuťová mapa</h3>
       <p>Všichni hrají na jedné společné mřížce 7×7. Vodorovně je <b>Ovocnost</b> (doprava víc), svisle <b>Tělo</b> (nahoru plnější). Každý hráč na ní má dvě šarže kávy – žetony ve své barvě s čísly 1 a 2. Na jednom poli může stát víc žetonů, navzájem se neblokují. Pozice se zapisuje jako (Ovocnost, Tělo). Růžové rámečky ukazují, kde na mřížce sedí chuť zákazníků z Kavárny. Šarže nikdy nevyjede z mřížky – posun se zastaví na okraji.</p>
@@ -554,11 +554,11 @@ dialog::backdrop { background: rgba(32, 33, 29, .55); }
       <p><b>Základní</b> (na naučení): bez pražíren, pořadí hráčů se nemění. <b>Pokročilý</b>: každý hráč má pražírnu se schopností a začínající hráč se každé kolo posouvá.</p>
 
       <h3>Farma</h3>
-      <p>Na Farmě leží vždy 4 karty. Vezmi jednu z nich, nebo lízni naslepo z balíčku. Místo toho můžeš celou řadu vyměnit: všechny 4 karty jdou do odhozu a vyloží se nové (kartu si přitom nebereš).</p>
+      <p>Na Farmě leží vždy 4 karty. Vezmi jednu z nich, nebo lízni naslepo z balíčku a ukaž kartu soupeřům. Místo toho můžeš celou řadu vyměnit: všechny 4 karty jdou do odhozu a pak se vyloží 4 nové (kartu si přitom nebereš).</p>
       <ul>
         <li><b>Zpracování</b> se použije hned: posune jednu tvou neupraženou šarži.</li>
         <li><b>Pražicí profil</b> je trvalý. Buď si ho necháš (používáš ho jen ty a veřejný už nikdy nebude), nebo ho zveřejníš: necháš ho ležet u sebe otočený napříč. Pak ho může použít kdokoli a pokaždé, když ho použije soupeř, dostaneš 1 bod (soupeři se nic neodečítá). Veřejné smějí být nejvýš 2 profily. Kdo zveřejní třetí, vybere, který z dosavadních dvou se otočí zpátky (smí i svůj). Majiteli zůstane jako soukromý.</li>
-        <li><b>Vybavení</b> je trvalé a při prodeji dává <b>+2 body</b>, když sedí s přípravou, kterou chce zákazník. Každé vybavení můžeš mít jen jednou: stejné si z řady vzít nemůžeš, a když ho lízneš naslepo, odhodíš ho.</li>
+        <li><b>Vybavení</b> je trvalé a při prodeji dává <b>+2 body</b>, když sedí s přípravou, kterou chce zákazník. Od každého druhu smíš mít jen jeden kus: stejné si z řady vzít nemůžeš, a když naslepo lízneš druh, který už máš, odhodíš ho a lízneš si další kartu.</li>
         <li><b>Balíček Farmy roste s počtem hráčů</b>, aby poměr karet zůstal stejný. Karty mají v rohu číslo 2+ až 5+ a hraje se s těmi, jejichž číslo není vyšší než počet hráčů. Na každého hráče navíc přibude jedna sada zpracování a jeden kus od každého vybavení (od každého vybavení je tedy ve hře o kus méně, než je hráčů). Všech 6 profilů je ve hře vždy, ve 4 a 5 hráčích přibudou jejich druhé kusy.</li>
       </ul>
 
@@ -566,15 +566,15 @@ dialog::backdrop { background: rgba(32, 33, 29, .55); }
       <p>Každý hráč má v Pražírně jedno vlastní místo, takže praží jednou za kolo a nikdo ho nemůže zablokovat. Upraž jednu šarži: základním pražením (bez posunu), svým profilem, nebo veřejným profilem – když není tvůj, jeho majitel dostane 1 bod a tobě se nic neodečte. Upražená káva musí odpočinout – ve stejném tahu ji prodat nemůžeš.</p>
 
       <h3>Kavárna</h3>
-      <p>Prodej upraženou šarži.</p>
+      <p>Prodej upraženou šarži. Běžní zákazníci jsou <b>kávičkáři</b> (na stole o 1 víc, než je hráčů), k nim je vždy jeden <b>VIP zákazník</b>.</p>
       <ul>
-        <li><b>4 body</b> – šarže leží přesně na souřadnicích zákazníka.</li>
+        <li><b>4 body</b> – šarže leží přesně na souřadnicích kávičkáře.</li>
         <li><b>2 body</b> – o jedno pole vedle (vlevo, vpravo, nahoru, dolů – ne šikmo).</li>
         <li><b>1 bod</b> – prodej bez zákazníka, chuť nehraje roli. Zákazníci zůstávají na stole.</li>
-        <li><b>+2 body</b> za vybavení, které sedí s přípravou zákazníka (jen u 4 a 2 bodů).</li>
+        <li><b>+2 body</b> za vybavení, které sedí s přípravou kávičkáře (jen u 4 a 2 bodů).</li>
         <li><b>VIP zákazník</b> (zlatý rámeček s hvězdou) dává <b>8 bodů</b>. Bere jen přesnou trefu a musíš mít vybavení s jeho přípravou. Na stole je vždy jeden, po obsloužení přijde další.</li>
       </ul>
-      <p>Žetony zákazníků leží v komínku vybavením nahoru, takže je vidět, jaké vybavení bude chtít další zákazník a další VIP. Kde budou, se ukáže až po líznutí.</p>
+      <p>Žetony zákazníků leží v komínku vybavením nahoru, takže je vidět, jaké vybavení bude chtít další kávičkář a další VIP. Kde budou, se ukáže až po líznutí.</p>
       <p>Prodaná šarže zmizí a na její místo přijde nová z karty původu, zase uprostřed mřížky.</p>
 
       <h3>Pražírny</h3>
@@ -582,7 +582,7 @@ dialog::backdrop { background: rgba(32, 33, 29, .55); }
       <dl class="glossary" id="roastery-rules"></dl>
 
       <h3>Konec hry</h3>
-      <p>Jakmile má někdo potřebný počet bodů (2 hráči 16, 3 hráči 20, 4 hráči 16, 5 hráčů 14), kolo se dohraje, aby měli všichni stejný počet tahů. Vyhrává nejvíc bodů. Při shodě vyhrává ten, kdo obsloužil víc zákazníků (i VIP, prodeje bez zákazníka se nepočítají); když je i to stejné, vítězství se dělí.</p>
+      <p>Jakmile má někdo potřebný počet bodů (2 hráči 20, 3 hráči 18, 4 hráči 16, 5 hráčů 14), kolo se dohraje, aby měli všichni stejný počet tahů. Vyhrává nejvíc bodů. Při shodě vyhrává ten, kdo obsloužil víc zákazníků (i VIP, prodeje bez zákazníka se nepočítají); když je i to stejné, vítězství se dělí.</p>
 
       <h3>Kávové pojmy</h3>
       <dl class="glossary">
@@ -615,7 +615,7 @@ dialog::backdrop { background: rgba(32, 33, 29, .55); }
 
   var GOAL = 20;
   // Points that end the game, by number of players (keeps playing time similar, bot analysis Nov 2026)
-  var GOALS = { 2: 16, 3: 20, 4: 16, 5: 14 };
+  var GOALS = { 2: 20, 3: 18, 4: 16, 5: 14 }; // fewer rounds with more players: 11.3 / 10.2 / 9.6 / 8.3 rounds (bots, Dec 2026)
   function goalFor(n) { return GOALS[n] || GOAL; }
   var SIZE = 7;
   var MARKET_SIZE = 4;
@@ -691,7 +691,7 @@ dialog::backdrop { background: rgba(32, 33, 29, .55); }
     { id: 'popup', name: 'Pop-up stánek', short: 'Kávu smíš prodat hned po upražení, ale za 1 bod méně.',
       desc: 'Pražíš a hned prodáváš na ulici. Kávu upraženou v tomto tahu smíš prodat hned, nemusí odpočívat. Takový prodej ti ale dá o 1 bod méně.' },
     { id: 'cupping', name: 'Cupping laboratoř', short: 'Přesná trefa 5 bodů, těsně vedle jen 1 bod.',
-      desc: 'Ochutnáváš každou várku a jdeš po dokonalosti. Přesná trefa u běžného zákazníka ti dá 5 bodů, těsně vedle jen 1 bod (2 body navíc za vybavení platí dál).' },
+      desc: 'Ochutnáváš každou várku a jdeš po dokonalosti. Přesná trefa u kávičkáře ti dá 5 bodů, těsně vedle jen 1 bod (2 body navíc za vybavení platí dál).' },
     { id: 'barista', name: 'Soutěžní barista', short: 'VIP obsloužíš i bez vybavení (5 b). S vybavením 9 b.',
       desc: 'Máš mistra baristu. VIP zákazníka obsloužíš i bez jeho vybavení, dostaneš ale jen 5 bodů. S jeho vybavením dostaneš 9 bodů místo 8.' },
     { id: 'rival', name: 'Konkurenční řetězec', short: '5× za hru, nejvýš 1× za kolo zdarma posuň soupeři šarži o 1 pole.',
@@ -700,7 +700,7 @@ dialog::backdrop { background: rgba(32, 33, 29, .55); }
 
   // Variant switches used by the balance tests. Defaults = the rules of the game (chosen after bot tests, Nov 2026).
   var TUNE = { rival: 'limited', rivalTokens: 5, ferment: 'reverse', big: 'bothsame', directDraw: 3, popup: 'minus1', craft: 'nopublic', baristaEq: 1, baristaNoEq: 5,
-    eqBonus: 2, vip: 8, deckScale: 'packs', endRule: 'round', startBonus: 0, publicRule: 'choose' };
+    eqBonus: 2, vip: 8, deckScale: 'packs', endRule: 'round', startBonus: 0, publicRule: 'choose', blindDup: 'redraw', flushOrder: 'discardFirst' };
   // The Farm deck scales with the player count (playtest Dec 2026). It is printed as 4 packs, each card marked with the
   // smallest player count that uses it (2+, 3+, 4+, 5+); with n players the cards up to n+ are used (n − 1 packs).
   // One pack = one full set of processing cards (16) + one of each equipment (4) + 3 roast recipes.
@@ -767,7 +767,7 @@ dialog::backdrop { background: rgba(32, 33, 29, .55); }
     ['V', 'A', 'E', 'F'].forEach(function (prep) {
       CUSTOMERS[prep].forEach(function (c) {
         var id = 'c' + (++n);
-        CARDS[id] = { id: id, type: 'customer', name: 'Zákazník (' + c[0] + ', ' + c[1] + ')', x: c[0], y: c[1], prep: prep };
+        CARDS[id] = { id: id, type: 'customer', name: 'Kávičkář (' + c[0] + ', ' + c[1] + ')', x: c[0], y: c[1], prep: prep };
         DECK_IDS.customer.push(id);
       });
     });
@@ -1143,7 +1143,7 @@ dialog::backdrop { background: rgba(32, 33, 29, .55); }
   // otherwise one player would get two turns in a row (A B | B A).
   function nextStartPlayer(s) {
     // 2 players: always the same start player (otherwise someone plays twice in a row); rotate = false keeps the order fixed
-    return s.n > 2 && s.rotate !== false ? (s.startPlayer + 1) % s.n : s.startPlayer;
+    return (s.n > 2 || TUNE.snake2) && s.rotate !== false ? (s.startPlayer + 1) % s.n : s.startPlayer;
   }
 
   function finishGame(s) {
@@ -1200,6 +1200,14 @@ dialog::backdrop { background: rgba(32, 33, 29, .55); }
     var p = current(s);
     var c = CARDS[id];
     log(s, p.name + ' bere na Farmě ' + how + ': ' + c.name + '.', p.id);
+    // blind draw of equipment the player cannot keep: discard it and draw the next card (Dec 2026)
+    while (source === 'deck' && TUNE.blindDup === 'redraw' && c.type === 'equipment' && equipmentBlock(p, c)) {
+      s.discard.main.push(id);
+      var nx = draw(s, 'main');
+      log(s, equipmentBlock(p, c) + ' Karta jde do odhozu' + (nx ? ' a líže si další: ' + CARDS[nx].name + '.' : ', balíček je prázdný.'), p.id);
+      if (!nx) { finishAction(s); return id; }
+      id = nx; c = CARDS[id];
+    }
     if (c.type === 'processing') {
       if (!unroasted(p).length) {
         s.discard.main.push(id);
@@ -1227,10 +1235,15 @@ dialog::backdrop { background: rgba(32, 33, 29, .55); }
     assertPlace(s, 'farm');
     var old = s.market.filter(Boolean);
     if (!old.length) fail('Na Farmě není co vyměnit.');
-    // deal the new row first, so the flushed cards cannot come straight back
     s.market = [];
-    for (var i = 0; i < MARKET_SIZE; i++) s.market.push(draw(s, 'main'));
-    old.forEach(function (id) { s.discard.main.push(id); });
+    if (TUNE.flushOrder === 'newFirst') {
+      for (var i = 0; i < MARKET_SIZE; i++) s.market.push(draw(s, 'main'));
+      old.forEach(function (id) { s.discard.main.push(id); });
+    } else {
+      // rules (Dec 2026): discard the row first, then deal 4 new cards
+      old.forEach(function (id) { s.discard.main.push(id); });
+      for (var j = 0; j < MARKET_SIZE; j++) s.market.push(draw(s, 'main'));
+    }
     placeBarista(s, 'farm');
     var p = current(s);
     log(s, p.name + ' vyměňuje celou řadu na Farmě (' + old.length + ' karty do odhozu) a vykládá novou.', p.id);
@@ -1408,7 +1421,7 @@ dialog::backdrop { background: rgba(32, 33, 29, .55); }
       s.discard.customer.push(target);
       s.customers[idx] = draw(s, 'customer');
       p.served += 1;
-      msg = p.name + ' prodává šarži ' + b.id + ' zákazníkovi ' + coords(CARDS[target]) + ': ' +
+      msg = p.name + ' prodává šarži ' + b.id + ' ' + (CARDS[target].type === 'vip' ? 'VIP zákazníkovi' : 'kávičkáři') + ' ' + coords(CARDS[target]) + ': ' +
         (opt.exact ? 'přesně' : 'těsně vedle') + ', ' + opt.base + ' b' + (opt.bonus ? ' + ' + opt.bonus + ' za ' + PREP[CARDS[target].prep] : '') +
         (opt.fresh ? ' − 1 pop-up' : '') + ' = ' + opt.total + ' b.';
     }
@@ -1574,7 +1587,7 @@ dialog::backdrop { background: rgba(32, 33, 29, .55); }
   function pts(n) { return n + (n === 1 ? ' bod' : n >= 2 && n <= 4 ? ' body' : ' bodů'); }
   function cur() { return S.current(game); }
 
-  var TYPE_LABEL = { origin: 'Původ', processing: 'Zpracování', recipe: 'Pražicí profil', equipment: 'Vybavení', customer: 'Zákazník', vip: 'VIP zákazník' };
+  var TYPE_LABEL = { origin: 'Původ', processing: 'Zpracování', recipe: 'Pražicí profil', equipment: 'Vybavení', customer: 'Kávičkář', vip: 'VIP zákazník' };
   var STAR = 'M7 1.2l1.7 3.6 3.9.5-2.9 2.7.8 3.9L7 10l-3.5 1.9.8-3.9L1.4 5.3l3.9-.5z';
   var TYPE_ICON = {
     processing: '<svg class="ticon" viewBox="0 0 14 14" aria-hidden="true"><circle cx="6.5" cy="8.6" r="4.1" fill="currentColor"/><path d="M6.8 4.6c.1-1.6 1.2-2.7 3.4-3.1" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>',
@@ -1675,7 +1688,7 @@ dialog::backdrop { background: rgba(32, 33, 29, .55); }
       pic = equipIcon(c.prep, opts.small ? 30 : 36) + '<strong class="ccoord">' + c.x + ', ' + c.y + '</strong>';
       name = esc(S.PREP[c.prep]);
       foot = 'přesně 4 · vedle 2';
-      title = 'Zákazník chce kávu s Ovocností ' + c.x + ' a Tělem ' + c.y + ', připravenou na ' + S.PREP[c.prep] + '.';
+      title = 'Kávičkář chce kávu s Ovocností ' + c.x + ' a Tělem ' + c.y + ', připravenou na ' + S.PREP[c.prep] + '.';
     } else if (c.type === 'vip') {
       pic = '<span class="viprow">' + equipIcon(c.prep, opts.small ? 26 : 32) +
         '<svg class="ic vipstar" width="30" height="30" viewBox="0 0 14 14" aria-hidden="true"><path d="' + STAR + '" fill="currentColor"/>' +
@@ -2241,7 +2254,7 @@ dialog::backdrop { background: rgba(32, 33, 29, .55); }
     return S.saleOptions(game, p.id, b.id).map(function (o) {
       var fresh = o.fresh ? ' Pop-up stánek: −1 b, káva neodpočinula.' : '';
       var attrs = ' data-act="sell" data-batch="' + b.id + '" data-target="' + o.target + '"';
-      if (o.target === 'market') return abtn(attrs, 'Mimo zákazníky <span class="pts">' + o.total + ' b</span>', 'zákazníci zůstanou', false, 'Prodej bez ohledu na chuť.' + fresh);
+      if (o.target === 'market') return abtn(attrs, 'Bez zákazníka <span class="pts">' + o.total + ' b</span>', 'zákazníci zůstanou', false, 'Prodej bez ohledu na chuť.' + fresh);
       var c = C[o.target];
       attrs += ' data-hl="' + o.target + '"';
       if (o.vip) {
@@ -2249,7 +2262,7 @@ dialog::backdrop { background: rgba(32, 33, 29, .55); }
         return abtn(attrs, 'VIP ' + esc(c.name) + ' <span class="pts">' + o.total + ' b</span>', xy(c) + ', ' + esc(S.PREP[c.prep]) + (o.ok ? '' : ' – chybí vybavení'), !o.ok, why + fresh);
       }
       var how = (o.exact ? 'přesně ' : 'vedle ') + o.base + ' b' + (o.bonus ? ' + ' + o.bonus + ' ' + S.PREP[c.prep] : '');
-      return abtn(attrs, 'Zákazník ' + xy(c) + ' <span class="pts">' + o.total + ' b</span>', how + (o.fresh ? ', −1 pop-up' : ''), false, (o.exact ? 'Přesná trefa' : 'O pole vedle') + '.' + fresh);
+      return abtn(attrs, 'Kávičkář ' + xy(c) + ' <span class="pts">' + o.total + ' b</span>', how + (o.fresh ? ', −1 pop-up' : ''), false, (o.exact ? 'Přesná trefa' : 'O pole vedle') + '.' + fresh);
     }).join('');
   }
 
@@ -2276,14 +2289,14 @@ dialog::backdrop { background: rgba(32, 33, 29, .55); }
     }
     return '<section class="place' + (box ? ' active' : '') + '" aria-label="Kavárna"><div class="place-head"><h3>Kavárna</h3><span class="what">4 b přesně, 2 b o pole vedle, 1 b bez zákazníka.</span>' + placeWorkers('cafe') + '</div>' +
       box + '<div class="cafe-row"><div class="vip-slot"><div class="sublabel">VIP: jen přesně a s jeho vybavením</div><div class="cards">' + vips + '</div></div>' +
-      '<div><div class="sublabel">Zákazníci</div><div class="cards">' + custs + '</div></div></div>' + nextLine() + act + whyLine(st) + '</section>';
+      '<div><div class="sublabel">Kávičkáři</div><div class="cards">' + custs + '</div></div></div>' + nextLine() + act + whyLine(st) + '</section>';
   }
 
   function nextLine() {
     var nx = S.nextPreps(game);
     if (!nx.customer && !nx.vip) return '';
     var bits = [];
-    if (nx.customer) bits.push('zákazník ' + prep(nx.customer, true));
+    if (nx.customer) bits.push('kávičkář ' + prep(nx.customer, true));
     if (nx.vip) bits.push('VIP ' + prep(nx.vip, true));
     return '<p class="note next-up" title="Žetony zákazníků leží v komínku vybavením nahoru, takže je vidět, jaké vybavení bude chtít další. Kde bude, se ukáže až po líznutí.">Další na řadě: ' + bits.join(' · ') + '</p>';
   }
