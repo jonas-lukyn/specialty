@@ -557,7 +557,7 @@ dialog::backdrop { background: rgba(32, 33, 29, .55); }
       <p>Na Farmě leží vždy 4 karty. Vezmi jednu z nich, nebo lízni naslepo z balíčku. Místo toho můžeš celou řadu vyměnit: všechny 4 karty jdou do odhozu a vyloží se nové (kartu si přitom nebereš).</p>
       <ul>
         <li><b>Zpracování</b> se použije hned: posune jednu tvou neupraženou šarži.</li>
-        <li><b>Pražicí profil</b> je trvalý. Buď si ho necháš (používáš ho jen ty), nebo ho dáš na Pražírnu – pak ho může použít kdokoli a pokaždé, když ho použije soupeř, dostaneš 1 bod (soupeři se nic neodečítá). Na Pražírně leží nejvýš 2 profily, třetí vytlačí nejstarší.</li>
+        <li><b>Pražicí profil</b> je trvalý. Buď si ho necháš (používáš ho jen ty a veřejný už nikdy nebude), nebo ho zveřejníš: necháš ho ležet u sebe otočený napříč. Pak ho může použít kdokoli a pokaždé, když ho použije soupeř, dostaneš 1 bod (soupeři se nic neodečítá). Veřejné smějí být nejvýš 2 profily. Kdo zveřejní třetí, vybere, který z dosavadních dvou se otočí zpátky (smí i svůj). Majiteli zůstane jako soukromý.</li>
         <li><b>Vybavení</b> je trvalé a při prodeji dává <b>+2 body</b>, když sedí s přípravou, kterou chce zákazník. Každé vybavení můžeš mít jen jednou: stejné si z řady vzít nemůžeš, a když ho lízneš naslepo, odhodíš ho.</li>
         <li><b>Balíček Farmy roste s počtem hráčů</b>, aby poměr karet zůstal stejný. Karty mají v rohu číslo 2+ až 5+ a hraje se s těmi, jejichž číslo není vyšší než počet hráčů. Na každého hráče navíc přibude jedna sada zpracování a jeden kus od každého vybavení (od každého vybavení je tedy ve hře o kus méně, než je hráčů). Všech 6 profilů je ve hře vždy, ve 4 a 5 hráčích přibudou jejich druhé kusy.</li>
       </ul>
@@ -574,6 +574,7 @@ dialog::backdrop { background: rgba(32, 33, 29, .55); }
         <li><b>+2 body</b> za vybavení, které sedí s přípravou zákazníka (jen u 4 a 2 bodů).</li>
         <li><b>VIP zákazník</b> (zlatý rámeček s hvězdou) dává <b>8 bodů</b>. Bere jen přesnou trefu a musíš mít vybavení s jeho přípravou. Na stole je vždy jeden, po obsloužení přijde další.</li>
       </ul>
+      <p>Žetony zákazníků leží v komínku vybavením nahoru, takže je vidět, jaké vybavení bude chtít další zákazník a další VIP. Kde budou, se ukáže až po líznutí.</p>
       <p>Prodaná šarže zmizí a na její místo přijde nová z karty původu, zase uprostřed mřížky.</p>
 
       <h3>Pražírny</h3>
@@ -693,13 +694,13 @@ dialog::backdrop { background: rgba(32, 33, 29, .55); }
       desc: 'Ochutnáváš každou várku a jdeš po dokonalosti. Přesná trefa u běžného zákazníka ti dá 5 bodů, těsně vedle jen 1 bod (2 body navíc za vybavení platí dál).' },
     { id: 'barista', name: 'Soutěžní barista', short: 'VIP obsloužíš i bez vybavení (5 b). S vybavením 9 b.',
       desc: 'Máš mistra baristu. VIP zákazníka obsloužíš i bez jeho vybavení, dostaneš ale jen 5 bodů. S jeho vybavením dostaneš 9 bodů místo 8.' },
-    { id: 'rival', name: 'Konkurenční řetězec', short: '5 žetonů: 1× za kolo zdarma posuň soupeři šarži o 1 pole.',
-      desc: 'Přetahuješ farmáře. Máš 5 žetonů. Jednou za kolo smíš ve svém tahu, bez akce, odevzdat žeton a posunout neupraženou šarži soupeře o 1 pole (nahoru, dolů, doleva nebo doprava).' }
+    { id: 'rival', name: 'Konkurenční řetězec', short: '5× za hru, nejvýš 1× za kolo zdarma posuň soupeři šarži o 1 pole.',
+      desc: 'Přetahuješ farmáře. Na kartě máš počítadlo 5–0. Jednou za kolo smíš ve svém tahu, bez akce, posunout neupraženou šarži soupeře o 1 pole (nahoru, dolů, doleva nebo doprava) a žeton na počítadle posunout o 1 dolů. Na nule už nesmíš.' }
   ];
 
   // Variant switches used by the balance tests. Defaults = the rules of the game (chosen after bot tests, Nov 2026).
   var TUNE = { rival: 'limited', rivalTokens: 5, ferment: 'reverse', big: 'bothsame', directDraw: 3, popup: 'minus1', craft: 'nopublic', baristaEq: 1, baristaNoEq: 5,
-    eqBonus: 2, vip: 8, deckScale: 'packs', endRule: 'round', startBonus: 0 };
+    eqBonus: 2, vip: 8, deckScale: 'packs', endRule: 'round', startBonus: 0, publicRule: 'choose' };
   // The Farm deck scales with the player count (playtest Dec 2026). It is printed as 4 packs, each card marked with the
   // smallest player count that uses it (2+, 3+, 4+, 5+); with n players the cards up to n+ are used (n − 1 packs).
   // One pack = one full set of processing cards (16) + one of each equipment (4) + 3 roast recipes.
@@ -1284,7 +1285,9 @@ dialog::backdrop { background: rgba(32, 33, 29, .55); }
 
   function reversed(card) { return { dx: -(card.dx || 0), dy: -(card.dy || 0) }; }
 
-  function resolveRecipe(s, where) {
+  /** where = 'own' | 'public'; revert = card id of the public profile that turns back to private
+   *  (needed when two profiles are already public; publicRule 'choose', Dec 2026). */
+  function resolveRecipe(s, where, revert) {
     if (!s.pending || s.pending.kind !== 'recipe') fail('Není co vyhodnotit.');
     var p = current(s);
     var id = s.pending.card;
@@ -1292,17 +1295,33 @@ dialog::backdrop { background: rgba(32, 33, 29, .55); }
       p.recipes.push(id);
       log(s, p.name + ' si nechává profil ' + CARDS[id].name + ' pro sebe.', p.id);
     } else if (where === 'public') {
+      var back = null;
+      if (s.publicRecipes.length >= 2 && TUNE.publicRule === 'choose') {
+        var k = -1;
+        s.publicRecipes.forEach(function (r, i) { if (r.card === revert) k = i; });
+        if (k < 0) fail('Vyber, který veřejný profil se otočí zpátky.');
+        back = s.publicRecipes.splice(k, 1)[0];
+        s.players[back.owner].recipes.push(back.card);
+      }
       s.publicRecipes.push({ card: id, owner: p.id });
-      log(s, p.name + ' dává profil ' + CARDS[id].name + ' na Pražírnu.', p.id);
-      if (s.publicRecipes.length > 2) {
+      log(s, p.name + ' zveřejňuje profil ' + CARDS[id].name + '.', p.id);
+      if (back) {
+        log(s, 'Profil ' + CARDS[back.card].name + ' už není veřejný, ' + s.players[back.owner].name + ' ho má dál jen pro sebe.');
+      } else if (s.publicRecipes.length > 2) {
         var old = s.publicRecipes.shift();
         s.discard.main.push(old.card);
-        log(s, 'Profil ' + CARDS[old.card].name + ' (' + s.players[old.owner].name + ') z Pražírny vypadl.');
+        log(s, 'Profil ' + CARDS[old.card].name + ' (' + s.players[old.owner].name + ') vypadl.');
       }
     } else {
       fail('Neplatná volba.');
     }
     finishAction(s);
+  }
+
+  /** Customer tokens lie in a face-up stack equipment side up: the next customer's and VIP's preparation is public. */
+  function nextPreps(s) {
+    var c = s.decks.customer, v = s.decks.vip;
+    return { customer: c.length ? CARDS[c[c.length - 1]].prep : null, vip: v.length ? CARDS[v[v.length - 1]].prep : null };
   }
 
   /** option = {kind: 'basic'|'own'|'public', card?: id, shift?: ±1}; second = {batch, option} (Velkopražírna variant) */
@@ -1445,7 +1464,7 @@ dialog::backdrop { background: rgba(32, 33, 29, .55); }
     if (!hasRoastery(p, 'rival')) return { ok: false, reason: 'Posun soupeře umí jen Konkurenční řetězec.' };
     if (s.pending) return { ok: false, reason: 'Nejdřív dokonči rozehranou akci.' };
     if (p.nudgeRound === s.round) return { ok: false, reason: 'V tomto kole už jsi soupeři šarži posunul.' };
-    if (TUNE.rival === 'limited' && !(p.nudgesLeft > 0)) return { ok: false, reason: 'Došly ti žetony posunu.' };
+    if (TUNE.rival === 'limited' && !(p.nudgesLeft > 0)) return { ok: false, reason: 'Počítadlo je na nule, posuny ti došly.' };
     if (TUNE.rival === 'action' && s.actionsLeft <= 0) return { ok: false, reason: 'Nemáš žádnou akci.' };
     var any = s.players.some(function (o) { return o.id !== p.id && unroasted(o).length; });
     if (!any) return { ok: false, reason: 'Žádný soupeř nemá neupraženou šarži.' };
@@ -1493,7 +1512,7 @@ dialog::backdrop { background: rgba(32, 33, 29, .55); }
     placeStatus: placeStatus, roasterySpots: roasterySpots,
     roastOptions: roastOptions, saleOptions: saleOptions,
     farmTake: farmTake, farmFlush: farmFlush, canTakeMarket: canTakeMarket, MARKET_SIZE: MARKET_SIZE,
-    resolveProcessing: resolveProcessing, resolveRecipe: resolveRecipe,
+    resolveProcessing: resolveProcessing, resolveRecipe: resolveRecipe, nextPreps: nextPreps,
     roast: roast, sell: sell, passTurn: passTurn,
     nextStartPlayer: nextStartPlayer, current: current, unroasted: unroasted, sellable: sellable, isResting: isResting,
     hasPrep: hasPrep, moved: moved, effectText: effectText, findBatch: findBatch
@@ -1846,7 +1865,7 @@ dialog::backdrop { background: rgba(32, 33, 29, .55); }
   function roasteryBadge(p, full) {
     var r = S.roasteryOf(p);
     if (!r) return '';
-    var tokens = p.nudgesLeft !== undefined ? ' <span class="tokens">žetony: ' + p.nudgesLeft + '</span>' : '';
+    var tokens = p.nudgesLeft !== undefined ? ' <span class="tokens">posuny: ' + p.nudgesLeft + '</span>' : '';
     return '<div class="rbadge" title="' + esc(r.desc) + '"><b>' + esc(r.name) + '</b>' + tokens + (full ? '<small>' + esc(r.desc) + '</small>' : '<small>' + esc(r.short) + '</small>') + '</div>';
   }
 
@@ -2140,13 +2159,23 @@ dialog::backdrop { background: rgba(32, 33, 29, .55); }
 
   function recipeBox() {
     var rc = C[game.pending.card];
-    var warn = game.publicRecipes.length >= 2 ? ' Vypadne z ní ' + esc(C[game.publicRecipes[0].card].name) + '.' : '';
+    var full = game.publicRecipes.length >= 2;
+    var pubBtns;
+    if (full && S.TUNE.publicRule === 'choose') {
+      pubBtns = game.publicRecipes.map(function (r) {
+        var own = game.players[r.owner];
+        return abtn(' data-act="recipe" data-where="public" data-revert="' + r.card + '"', 'Zveřejnit, ' + esc(C[r.card].name) + ' otočit zpět',
+          'Veřejné smějí být jen dva. ' + esc(C[r.card].name) + ' (' + esc(own.name) + ') zůstane ' + (own.id === game.current ? 'tobě' : 'hráči ' + esc(own.name)) + ' jako soukromý.');
+      }).join('');
+    } else {
+      var warn = full ? ' Vypadne ' + esc(C[game.publicRecipes[0].card].name) + '.' : '';
+      pubBtns = abtn(' data-act="recipe" data-where="public"', 'Zveřejnit ho', 'Když ho použije soupeř, dostaneš 1 bod.' + warn);
+    }
     return '<div class="pending-box"><div class="pending-card">' + cardHTML(game.pending.card, { small: true }) + '<div><h4>Profil: ' + esc(rc.name) + '</h4>' +
       '<p class="sub">Při pražení posune šarži: ' + S.effectText(rc) + '.</p><p class="desc">' + esc(rc.desc) + '</p></div></div>' +
       '<div class="act-btns">' +
-      abtn(' data-act="recipe" data-where="own"', 'Nechat si ho', 'Používáš ho jen ty.') +
-      abtn(' data-act="recipe" data-where="public"', 'Dát ho na Pražírnu', 'Když ho použije soupeř, dostaneš 1 bod.' + warn) +
-      '</div></div>';
+      abtn(' data-act="recipe" data-where="own"', 'Nechat si ho', 'Používáš ho jen ty. Veřejný už nikdy nebude.') + pubBtns +
+      '</div>' + (full ? '<p class="note">Když zveřejníš třetí profil, vybereš, který ze dvou veřejných se otočí zpátky. Majiteli zůstane jako soukromý.</p>' : '') + '</div>';
   }
 
   function roastButtons(p, targets, key) {
@@ -2160,7 +2189,7 @@ dialog::backdrop { background: rgba(32, 33, 29, .55); }
           var gets = targets.length;
           label += ' <span class="tag" style="--c:' + game.players[opt.owner].color + '">+' + gets + ' b ' + esc(game.players[opt.owner].name) + '</span>';
           title = 'Veřejný profil hráče ' + game.players[opt.owner].name + ': dostane ' + pts(gets) + ', tobě se nic neodečte.';
-        } else title = opt.kind === 'own' ? 'Tvůj profil.' : 'Tvůj profil na Pražírně.';
+        } else title = opt.kind === 'own' ? 'Tvůj soukromý profil.' : 'Tvůj veřejný profil.';
       }
       var batchAttr = targets.length > 1 ? 'both' : targets[0].id;
       var k = targets.length > 1 ? 'rb-' + i : 'r-' + targets[0].id + '-' + i;
@@ -2247,7 +2276,16 @@ dialog::backdrop { background: rgba(32, 33, 29, .55); }
     }
     return '<section class="place' + (box ? ' active' : '') + '" aria-label="Kavárna"><div class="place-head"><h3>Kavárna</h3><span class="what">4 b přesně, 2 b o pole vedle, 1 b bez zákazníka.</span>' + placeWorkers('cafe') + '</div>' +
       box + '<div class="cafe-row"><div class="vip-slot"><div class="sublabel">VIP: jen přesně a s jeho vybavením</div><div class="cards">' + vips + '</div></div>' +
-      '<div><div class="sublabel">Zákazníci</div><div class="cards">' + custs + '</div></div></div>' + act + whyLine(st) + '</section>';
+      '<div><div class="sublabel">Zákazníci</div><div class="cards">' + custs + '</div></div></div>' + nextLine() + act + whyLine(st) + '</section>';
+  }
+
+  function nextLine() {
+    var nx = S.nextPreps(game);
+    if (!nx.customer && !nx.vip) return '';
+    var bits = [];
+    if (nx.customer) bits.push('zákazník ' + prep(nx.customer, true));
+    if (nx.vip) bits.push('VIP ' + prep(nx.vip, true));
+    return '<p class="note next-up" title="Žetony zákazníků leží v komínku vybavením nahoru, takže je vidět, jaké vybavení bude chtít další. Kde bude, se ukáže až po líznutí.">Další na řadě: ' + bits.join(' · ') + '</p>';
   }
 
   function renderNudge(p) {
@@ -2255,7 +2293,7 @@ dialog::backdrop { background: rgba(32, 33, 29, .55); }
     var ns = S.nudgeStatus(game);
     if (ui.mode !== 'nudge' || !ns.ok) {
       return '<button class="abtn nudge-open" data-act="nudgemode"' + (ns.ok ? '' : ' disabled title="' + esc(ns.reason) + '"') + '><b>Posunout soupeři šarži <span class="pts">zdarma</span></b><small>' +
-        esc(ns.ok ? '1× za kolo, spotřebuje žeton' : ns.reason) + '</small></button>';
+        esc(ns.ok ? '1× za kolo, počítadlo −1' : ns.reason) + '</small></button>';
     }
     var arrows = { left: 'l', right: 'r', up: 'u', down: 'd' };
     var names = { left: 'doleva', right: 'doprava', up: 'nahoru', down: 'dolů' };
@@ -2272,7 +2310,7 @@ dialog::backdrop { background: rgba(32, 33, 29, .55); }
         rows += '<div class="row-opt"><span class="dot" style="background:' + o.color + '"></span><div class="info"><b>' + esc(o.name) + ', šarže ' + b.id + '</b><small>' + xy(b) + '</small></div>' + btns + '</div>';
       });
     });
-    return '<div class="nudge-box"><div class="sublabel">Posuň soupeři neupraženou šarži o 1 pole (nestojí akci, žetony: ' + p.nudgesLeft + ')</div>' + rows +
+    return '<div class="nudge-box"><div class="sublabel">Posuň soupeři neupraženou šarži o 1 pole (nestojí akci, zbývá: ' + p.nudgesLeft + ')</div>' + rows +
       '<div class="panel-foot"><span></span><button class="btn btn-ghost btn-small" data-act="back">Zavřít</button></div></div>';
   }
 
@@ -2433,7 +2471,7 @@ dialog::backdrop { background: rgba(32, 33, 29, .55); }
         run(function () { S.resolveProcessing(game, ch.args[0], ch.args[1], ch.args[2], ch.args[3]); });
         break;
       }
-      case 'recipe': run(function () { S.resolveRecipe(game, d.where); }); break;
+      case 'recipe': run(function () { S.resolveRecipe(game, d.where, d.revert); }); break;
       case 'roast': {
         var opt = S.roastOptions(game, cur().id)[Number(d.i)];
         var o2 = { kind: opt.kind, card: opt.card, shift: opt.shift || 0, shiftX: opt.shiftX || 0 };
