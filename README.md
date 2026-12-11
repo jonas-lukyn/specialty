@@ -33,7 +33,7 @@ Pražírny jsou vyladěné botem (tisíce simulovaných her): ve 3 a 4 hráčíc
 
 Kompletní pravidla a vysvětlení kávových pojmů jsou ve hře pod tlačítkem **Pravidla**.
 
-**Hmotná verze:** deska je jen chuťová mapa se souřadnicemi v každém políčku. Body se počítají kávovými zrnky ze společné misky: hnědé = 1 bod, zlaté = 5 bodů. Pět hnědých se hned mění za jedno zlaté. Počítadlo Konkurenčního řetězce je jedno hnědé zrnko.
+**Hmotná verze:** deska je chuťová mapa se souřadnicemi v každém políčku a bodovací stupnicí 1–20 po obvodu (start v rohu před políčkem 1, cíle 14/16/18/20 zlatě). Kdo přejde přes 20, pokračuje od 1 a otočí ukazatel na stranu +20.
 
 ## Technicky
 
