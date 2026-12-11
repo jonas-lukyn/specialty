@@ -33,6 +33,8 @@ Pražírny jsou vyladěné botem (tisíce simulovaných her): ve 3 a 4 hráčíc
 
 Kompletní pravidla a vysvětlení kávových pojmů jsou ve hře pod tlačítkem **Pravidla**.
 
+**Hmotná verze:** deska je jen chuťová mapa se souřadnicemi v každém políčku. Body se počítají kávovými zrnky ze společné misky: hnědé = 1 bod, zlaté = 5 bodů. Pět hnědých se hned mění za jedno zlaté. Počítadlo Konkurenčního řetězce je jedno hnědé zrnko.
+
 ## Technicky
 
 Ovládá se přímo v polích Farma, Pražírna a Kavárna. Celá hra je jeden soubor `index.html` (HTML, CSS, JavaScript a písmo Archivo pod SIL Open Font License), bez instalace a bez závislostí. Stačí ho otevřít v prohlížeči.
